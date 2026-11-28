@@ -1,0 +1,69 @@
+<div class="card">
+  <div class="card-header">
+    <h2>Personajes de Dragon Ball</h2>
+    <small class="text-muted">Datos obtenidos de Dragon Ball API</small>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-2">
+        <label for="filtro">Filtrar por:</label>
+      </div>
+      <div class="col-md-4">
+        <input
+          id="filtro"
+          [(ngModel)]="listFilter"
+          type="text"
+          class="form-control"
+          placeholder="Ingrese el nombre del personaje"
+        />
+      </div>
+      <div class="col-md-6">
+        <h4>Filtro: {{ listFilter }}</h4>
+      </div>
+    </div>
+
+    <p *ngIf="loading()" class="text-info">Cargando personajes...</p>
+    <p *ngIf="error()" class="text-danger">{{ error() }}</p>
+
+    <div class="table-responsive">
+      <table *ngIf="!loading() && !error() && heroes().length > 0" class="table table-striped">
+        <thead>
+          <tr>
+            <th>
+              <button (click)="showImage()" class="btn btn-primary btn-sm">
+                {{ muestraImage ? 'Ocultar' : 'Mostrar' }} imágenes
+              </button>
+            </th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Raza</th>
+            <th>Ki</th>
+            <th>Ki máximo</th>
+            <th>Género</th>
+            <th>Afiliación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let heroe of heroes() | heroesFilter:listFilter">
+            <td>
+              <img
+                *ngIf="muestraImage"
+                [src]="heroe.imagen"
+                [alt]="heroe.nombre"
+                [style.width.px]="imageWidth"
+                [style.margin.px]="imageMargin"
+              />
+            </td>
+            <td>{{ heroe.nombre | uppercase }}</td>
+            <td>{{ heroe.description | descriptionPreview:100 }}</td>
+            <td>{{ heroe.race }}</td>
+            <td>{{ heroe.ki }}</td>
+            <td>{{ heroe.maxKi }}</td>
+            <td>{{ heroe.gender }}</td>
+            <td>{{ heroe.affiliation }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
